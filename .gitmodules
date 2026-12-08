@@ -1,0 +1,33 @@
+[submodule "third_party/atomacos"]
+	path = third_party/atomacos
+	url = https://github.com/daveenguyen/atomacos
+[submodule "third_party/axuielement-rs"]
+	path = third_party/axuielement-rs
+	url = https://github.com/doom-fish/axuielement-rs
+[submodule "third_party/SwiftAutoGUI"]
+	path = third_party/SwiftAutoGUI
+	url = https://github.com/NakaokaRei/SwiftAutoGUI
+[submodule "third_party/browser-use"]
+	path = third_party/browser-use
+	url = https://github.com/browser-use/browser-use
+[submodule "third_party/humanjs"]
+	path = third_party/humanjs
+	url = https://github.com/totigm/humanjs
+[submodule "third_party/cdpilot"]
+	path = third_party/cdpilot
+	url = https://github.com/mehmetnadir/cdpilot
+[submodule "third_party/chrome-remote-interface"]
+	path = third_party/chrome-remote-interface
+	url = https://github.com/cyrus-and/chrome-remote-interface
+[submodule "third_party/nodriver"]
+	path = third_party/nodriver
+	url = https://github.com/UltrafunkAmsterdam/nodriver
+[submodule "third_party/playwright-mcp"]
+	path = third_party/playwright-mcp
+	url = https://github.com/microsoft/playwright-mcp
+[submodule "third_party/stagehand"]
+	path = third_party/stagehand
+	url = https://github.com/browserbase/stagehand
+[submodule "third_party/skyvern"]
+	path = third_party/skyvern
+	url = https://github.com/skyvern-ai/skyvern
