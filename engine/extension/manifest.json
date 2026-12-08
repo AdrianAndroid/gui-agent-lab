@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Control Engine",
+  "description": "Own-implementation CDP bridge: drives the user's existing Chrome through chrome.debugger, exposing an accessibility-first control surface to a local engine (no remote debugging port needed).",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "debugger",
+    "nativeMessaging",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Chrome Control Engine"
+  }
+}

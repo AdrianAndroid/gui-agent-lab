@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="utf-8" /><title>frame</title></head>
+<body>
+  <button id="frame-btn" aria-label="框架内按钮">框架内按钮</button>
+  <script>
+    document.getElementById('frame-btn').addEventListener('click', (e) => {
+      e.target.textContent = '框架内已点击';
+    });
+  </script>
+</body>
+</html>

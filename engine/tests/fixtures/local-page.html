@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<title>chrome-control fixture</title>
+<style>
+  body { font: 14px system-ui; margin: 24px; }
+  section { margin-bottom: 18px; }
+  #cover { position: fixed; inset: 0; background: rgba(0,0,0,0.02); pointer-events: none; }
+  #covered-btn { position: relative; }
+  .occluder { position: fixed; left: 30px; top: 250px; width: 140px; height: 60px;
+              background: rgba(200,0,0,0.15); z-index: 10; }
+  canvas { border: 1px solid #888; }
+  button { padding: 6px 12px; }
+</style>
+</head>
+<body>
+  <h1>chrome-control fixture</h1>
+
+  <section>
+    <button id="counter" aria-label="点我计数">点我计数</button>
+    <span id="counter-out">0</span>
+  </section>
+
+  <section>
+    <label for="name">名字</label>
+    <input id="name" aria-label="名字" placeholder="输入名字" />
+    <span id="echo"></span>
+  </section>
+
+  <section>
+    <label for="pick">选项</label>
+    <select id="pick" aria-label="选项">
+      <option>甲</option>
+      <option>乙</option>
+    </select>
+  </section>
+
+  <section>
+    <button id="lazy-trigger">显示延迟按钮</button>
+    <div id="lazy-slot"></div>
+  </section>
+
+  <section>
+    <div class="occluder"></div>
+    <button id="covered-btn">被遮挡的按钮</button>
+  </section>
+
+  <section>
+    <button id="iframe-trigger">iframe 里的按钮</button>
+    <iframe id="frame" src="fixture-frame.html" width="320" height="90" title="内嵌页"></iframe>
+  </section>
+
+  <section>
+    <canvas id="paint" width="200" height="80"></canvas>
+  </section>
+
+  <script>
+    let count = 0;
+    document.getElementById('counter').addEventListener('click', () => {
+      count += 1;
+      document.getElementById('counter-out').textContent = String(count);
+    });
+
+    document.getElementById('name').addEventListener('input', (e) => {
+      document.getElementById('echo').textContent = `hi ${e.target.value}`;
+    });
+
+    document.getElementById('lazy-trigger').addEventListener('click', () => {
+      setTimeout(() => {
+        const btn = document.createElement('button');
+        btn.textContent = '延迟出现的按钮';
+        btn.setAttribute('aria-label', '延迟出现的按钮');
+        btn.addEventListener('click', () => { btn.textContent = '延迟出现且已点击'; });
+        document.getElementById('lazy-slot').appendChild(btn);
+      }, 400);
+    });
+
+    const ctx = document.getElementById('paint').getContext('2d');
+    ctx.fillStyle = '#4a90d9';
+    ctx.fillRect(10, 10, 180, 60);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('canvas', 80, 45);
+  </script>
+</body>
+</html>

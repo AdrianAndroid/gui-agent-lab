@@ -17,7 +17,9 @@ gui-agent-lab/
 │   ├── 01-desktop-ax.md       # TCC / AXUIElement / AXObserver / CGEvent 注入 / 坐标与 Retina
 │   ├── 02-browser-cdp.md      # 9222 / /json/list / JSON-RPC / 快照 / dispatchMouseEvent / iframe
 │   ├── 03-visible-cursor.md   # SVG 叠加层 / 重注入 / 桌面轨迹与涟漪
-│   └── 04-agent-comparison.md # 三条通道 / browser-use / playwright-mcp / stagehand / skyvern
+│   ├── 04-agent-comparison.md # 三条通道 / browser-use / playwright-mcp / stagehand / skyvern
+│   └── 05-codex-chrome-mechanism.md  # Codex 操作 Chrome 的逆向档案 + 我们的等价实现对照
+├── engine/                    # 自有实现：能直接操作 Chrome（扩展 + 宿主 + 双语言 SDK）
 ├── examples/python/           # 首个示例：atomacos 读 AX 树 + 按 AXTitle 点按钮
 └── third_party/               # 11 个 submodule（默认不检出，按需 init）
 ```
@@ -46,6 +48,24 @@ git submodule update --init --recursive
 | 一次性把所有子仓推到上游最新 | `git submodule update --remote --merge` |
 
 设计取舍：**默认钉 commit，不自动跟随上游**。调研仓的价值在于「写文档时看到的代码」能复现；需要新版本时显式 `--remote` 并在提交信息里说明。
+
+## 自有工程：`engine/`（能直接操作 Chrome）
+
+在学会了机制之后，本仓自己也有一份**可运行**的实现（不是文档，是代码）：
+
+```bash
+engine/install/install.sh                    # 装一次：native messaging 宿主 + token
+node engine/host/main.js --channel port --port 9222   # 通道 A：调试端口
+node engine/host/main.js --channel extension          # 通道 B：接管现有 Chrome（扩展）
+engine/tests/run-all.sh --channel=port       # 一条命令验收（真点击、真输入、真截图）
+```
+
+- 观察：**无障碍树 + 元素索引**，默认返回 diff，动作后自动等待；
+- 动作：点击/输入/设值/按键/滚动/截图/求值，索引过期直接报 `STALE_INDEX`；
+- 两通道（调试端口 / 扩展 + native messaging）共用同一 SDK 与同一批断言；
+- 依据与差距：`docs/05-codex-chrome-mechanism.md`（每条结论标 `[还原所见]/[文档所载]/[我们推断]`）。
+
+细节见 [`engine/README.md`](engine/README.md) 与 [`engine/PROTOCOL.md`](engine/PROTOCOL.md)。
 
 ## 第三方源码（submodule）
 
